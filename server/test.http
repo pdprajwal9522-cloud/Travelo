@@ -1,0 +1,36 @@
+### Test Health Route
+GET http://localhost:5000/api/health
+
+### Test User Registration
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Prajwal Patgar",
+  "email": "prajwal@example.com",
+  "password": "password123"
+}
+
+### Test User Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "prajwal@example.com",
+  "password": "password123"
+}
+
+### 1. Test Adding a Travel Pin (Protected Route)
+POST http://localhost:5000/api/travel/pins
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNjRlZWI0MzdkMzAyNzEzMjVhZjkzZiIsImlhdCI6MTc4NTAwMDQxNywiZXhwIjoxNzg1NjA1MjE3fQ.iHyywNnb33CwTKB0Nv7V38W9dg_R_Ws4SXhwGKR70fU
+
+{
+  "placeName": "Gokarna Beach",
+  "lat": 14.5479,
+  "lng": 74.3188
+}
+
+### 2. Test Fetching All User Pins
+GET http://localhost:5000/api/travel/pins
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNjRlZWI0MzdkMzAyNzEzMjVhZjkzZiIsImlhdCI6MTc4NTAwMDQxNywiZXhwIjoxNzg1NjA1MjE3fQ.iHyywNnb33CwTKB0Nv7V38W9dg_R_Ws4SXhwGKR70fU

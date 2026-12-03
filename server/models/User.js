@@ -1,33 +1,42 @@
 const mongoose = require('mongoose');
 
-// Define the blueprint for User documents in MongoDB
 const userSchema = new mongoose.Schema(
   {
-    name: {
+    name: { type: String, required: true, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true },
+    password: { type: String, required: true },
+    profilePhoto: { type: String, default: '' }, // Base64 or image URL
+    bio: { type: String, default: 'Karnataka road explorer' },
+    role: {
       type: String,
-      required: true,
-      trim: true,
+      enum: ['explorer', 'guide', 'cab_auto', 'mechanic'],
+      default: 'explorer',
     },
-    email: {
-      type: String,
-      required: true,
-      unique: true, // Prevents duplicate email registrations
-      lowercase: true,
+    phone: { type: String, default: '' },
+    serviceDetails: { type: String, default: '' },
+    region: { type: String, default: 'Karnataka' },
+    isPrivateAccount: { type: Boolean, default: false },
+    currentLocation: {
+      lat: Number,
+      lng: Number,
+      placeName: String,
+      lastActive: { type: Date, default: Date.now },
     },
-    password: {
-      type: String,
-      required: true,
-    },
+    followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+    following: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     visitedPlaces: [
       {
-        placeName: String,
-        lat: Number,
-        lng: Number,
+        placeName: { type: String, required: true },
+        lat: { type: Number, required: true },
+        lng: { type: Number, required: true },
+        imageUrl: { type: String, default: '' },
+        caption: { type: String, default: '' },
+        isPrivate: { type: Boolean, default: false },
         dateVisited: { type: Date, default: Date.now },
       },
     ],
   },
-  { timestamps: true } // Automatically creates createdAt and updatedAt fields
+  { timestamps: true }
 );
 
 module.exports = mongoose.model('User', userSchema);

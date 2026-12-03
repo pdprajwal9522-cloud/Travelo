@@ -16,6 +16,12 @@ app.use(express.json());
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/travel', require('./routes/travel'));
+app.use('/api/services', require('./routes/services'));
+app.use('/api/social', require('./routes/social'));
+// Add this line with your other route registrations:
+app.use('/api/ai', require('./routes/ai'));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // Database Connection
 mongoose
